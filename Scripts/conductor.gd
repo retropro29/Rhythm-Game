@@ -3,6 +3,8 @@ extends AudioStreamPlayer
 @export var bpm: = 100
 @export var measures: = 4
 
+signal spawn_note(quantity)
+
 
 #Tracks beat + song pos
 var song_position = 0.0
@@ -15,6 +17,14 @@ var measure = 1
 var closest = 0
 var time_off_beat = 0.0
 
+var spawn_1_beat = 0
+var spawn_2_beat = 0
+var spawn_3_beat = 1
+var spawn_4_beat = 0
+var spawn_5_beat = 0
+var spawn_6_beat = 0
+var spawn_7_beat = 0
+var spawn_8_beat = 0
 
 func _ready() -> void:
 	sec_per_beat = 60.0/bpm/2
@@ -32,8 +42,7 @@ func _report_beat():
 	if last_reported_beat < song_position_in_beats:
 		if measure > measures:
 			measure = 1
-		Global.beat.emit(song_position_in_beats)
-		Global.measure.emit(measure)
+		_on_Conductor_measure()
 		last_reported_beat = song_position_in_beats
 		measure += 1
 
@@ -67,4 +76,78 @@ func _on_StartTimer_timeout():
 		play()
 		$StartTimer.stop()
 	_report_beat()
-	
+
+#Timing for notes
+func _on_Conductor_measure():
+	if measure == 1:
+		emit_signal("spawn_note", spawn_1_beat)
+	elif measure == 2:
+		emit_signal("spawn_note", spawn_2_beat)
+	elif measure == 3:
+		emit_signal("spawn_note", spawn_3_beat)
+	elif measure == 4:
+		emit_signal("spawn_note", spawn_4_beat)
+	elif measure == 5:
+		emit_signal("spawn_note", spawn_5_beat)
+	elif measure == 6:
+		emit_signal("spawn_note", spawn_6_beat)
+	elif measure == 7:
+		emit_signal("spawn_note", spawn_7_beat)
+	elif measure == 8:
+		emit_signal("spawn_note", spawn_8_beat)
+
+func _on_Conductor_beat():
+	if song_position_in_beats > 36:
+		spawn_1_beat = 0
+		spawn_2_beat = 0
+		spawn_3_beat = 0
+		spawn_4_beat = 2
+		spawn_5_beat = 0
+		spawn_6_beat = 0
+		spawn_7_beat = 0
+		spawn_8_beat = 2
+	if song_position_in_beats > 70:
+		spawn_1_beat = 1
+		spawn_2_beat = 0
+		spawn_3_beat = 1
+		spawn_4_beat = 1
+		spawn_5_beat = 1
+		spawn_6_beat = 0
+		spawn_7_beat = 1
+		spawn_8_beat = 0
+	if song_position_in_beats > 102:
+		spawn_1_beat = 1
+		spawn_2_beat = 1
+		spawn_3_beat = 1
+		spawn_4_beat = 1
+		spawn_5_beat = 0
+		spawn_6_beat = 0
+		spawn_7_beat = 1
+		spawn_8_beat = 2
+	if song_position_in_beats > 104:
+		spawn_1_beat = 1
+		spawn_2_beat = 0
+		spawn_3_beat = 2
+		spawn_4_beat = 0
+		spawn_5_beat = 1
+		spawn_6_beat = 1
+		spawn_7_beat = 2
+		spawn_8_beat = 0
+	if song_position_in_beats > 134:
+		spawn_1_beat = 1
+		spawn_2_beat = 0
+		spawn_3_beat = 1
+		spawn_4_beat = 2
+		spawn_5_beat = 1
+		spawn_6_beat = 0
+		spawn_7_beat = 1
+		spawn_8_beat = 2
+	if song_position_in_beats > 170:
+		spawn_1_beat = 0
+		spawn_2_beat = 1
+		spawn_3_beat = 0
+		spawn_4_beat = 0
+		spawn_5_beat = 0
+		spawn_6_beat = 1
+		spawn_7_beat = 0
+		spawn_8_beat = 0
