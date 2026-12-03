@@ -32,12 +32,12 @@ func _input(event):
 
 func _end_screen():
 	print("song over")
-	Global.set_score(score)
 	Global.combo = max_combo
 	Global.great = great
 	Global.good = good
 	Global.meh = meh
 	Global.missed = missed
+	Global.set_score(score)
 	if get_tree().change_scene_to_file("res://Scenes/end_screen.tscn") != OK:
 		print("Error changing scenes")
 

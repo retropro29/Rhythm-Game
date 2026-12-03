@@ -18,16 +18,10 @@ var measure = 1
 var closest = 0
 var time_off_beat = 0.0
 
-var spawn_1_beat = 0
-var spawn_2_beat = 0
-var spawn_3_beat = 1
-var spawn_4_beat = 0
-var spawn_5_beat = 0
-var spawn_6_beat = 0
-var spawn_7_beat = 0
-var spawn_8_beat = 0
+var current_layout = [0, 0, 1, 0, 0, 0, 0, 0]
 
 func _ready() -> void:
+	print(current_layout)
 	sec_per_beat = 60.0/bpm/2
 
 func _physics_process(_delta) -> void:
@@ -82,76 +76,35 @@ func _on_StartTimer_timeout():
 #Timing for notes
 func _on_Conductor_measure():
 	if measure == 1:
-		emit_signal("spawn_note", spawn_1_beat)
+		emit_signal("spawn_note", current_layout[0])
 	elif measure == 2:
-		emit_signal("spawn_note", spawn_2_beat)
+		emit_signal("spawn_note", current_layout[1])
 	elif measure == 3:
-		emit_signal("spawn_note", spawn_3_beat)
+		emit_signal("spawn_note", current_layout[2])
 	elif measure == 4:
-		emit_signal("spawn_note", spawn_4_beat)
+		emit_signal("spawn_note", current_layout[3])
 	elif measure == 5:
-		emit_signal("spawn_note", spawn_5_beat)
+		emit_signal("spawn_note", current_layout[4])
 	elif measure == 6:
-		emit_signal("spawn_note", spawn_6_beat)
+		emit_signal("spawn_note", current_layout[5])
 	elif measure == 7:
-		emit_signal("spawn_note", spawn_7_beat)
+		emit_signal("spawn_note", current_layout[6])
 	elif measure == 8:
-		emit_signal("spawn_note", spawn_8_beat)
+		emit_signal("spawn_note", current_layout[7])
 
 func _on_Conductor_beat():
-	if song_position_in_beats > 36:
-		spawn_1_beat = 0
-		spawn_2_beat = 0
-		spawn_3_beat = 0
-		spawn_4_beat = 2
-		spawn_5_beat = 0
-		spawn_6_beat = 0
-		spawn_7_beat = 0
-		spawn_8_beat = 2
-	if song_position_in_beats > 70:
-		spawn_1_beat = 1
-		spawn_2_beat = 0
-		spawn_3_beat = 1
-		spawn_4_beat = 1
-		spawn_5_beat = 1
-		spawn_6_beat = 0
-		spawn_7_beat = 1
-		spawn_8_beat = 0
-	if song_position_in_beats > 102:
-		spawn_1_beat = 1
-		spawn_2_beat = 1
-		spawn_3_beat = 1
-		spawn_4_beat = 1
-		spawn_5_beat = 0
-		spawn_6_beat = 0
-		spawn_7_beat = 1
-		spawn_8_beat = 2
-	if song_position_in_beats > 104:
-		spawn_1_beat = 1
-		spawn_2_beat = 0
-		spawn_3_beat = 2
-		spawn_4_beat = 0
-		spawn_5_beat = 1
-		spawn_6_beat = 1
-		spawn_7_beat = 2
-		spawn_8_beat = 0
-	if song_position_in_beats > 134:
-		spawn_1_beat = 1
-		spawn_2_beat = 0
-		spawn_3_beat = 1
-		spawn_4_beat = 2
-		spawn_5_beat = 1
-		spawn_6_beat = 0
-		spawn_7_beat = 1
-		spawn_8_beat = 2
 	if song_position_in_beats > 170:
-		spawn_1_beat = 0
-		spawn_2_beat = 1
-		spawn_3_beat = 0
-		spawn_4_beat = 0
-		spawn_5_beat = 0
-		spawn_6_beat = 1
-		spawn_7_beat = 0
-		spawn_8_beat = 0
+		current_layout = [0, 1, 0, 0, 0, 1, 0, 0]
+	elif song_position_in_beats > 134:
+		current_layout = [1, 0, 1, 2, 1, 0, 1, 2]
+	elif song_position_in_beats > 104:
+		current_layout = [1, 0, 2, 0, 1, 1, 2, 0]
+	elif song_position_in_beats > 102:
+		current_layout = [1, 1, 1, 1, 0, 0, 1, 2]
+	elif song_position_in_beats > 70:
+		current_layout = [1, 0, 1, 1, 1, 0, 1, 0]
+	elif song_position_in_beats > 36:
+		current_layout = [0, 0, 0, 2, 0, 0, 0, 2]
+
 	if song_position_in_beats >= 204:
-		emit_signal("game_end")
+		game_end.emit()

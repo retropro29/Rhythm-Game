@@ -1,8 +1,5 @@
 extends Node2D
 
-signal beat(position)
-signal measure(position)
-
 var score = 0
 var combo = 0
 var great = 0

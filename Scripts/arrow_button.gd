@@ -17,7 +17,6 @@ var notes_in_area: Array = []
 var debug = false
 
 func _unhandled_input(event: InputEvent) -> void:
-	print(notes_in_area)
 	if event.is_action(input):
 		if event.is_action_pressed(input, false):
 			_find_closest_note()
@@ -41,7 +40,7 @@ func _on_meh_area_exited(area):
 
 func _check_note():
 	if current_note != null:
-		var distance = abs(current_note.global_position.y - global_position.y)
+		distance = abs(current_note.global_position.y - global_position.y)
 		
 		if distance <= great_distance:
 			get_parent().increment_score(3)
