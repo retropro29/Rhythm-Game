@@ -7,5 +7,5 @@ func _ready():
 
 func _on_beat(position):	
 	if position % 2 == 1:
-		print("pulse")
+		#print("pulse")
 		animation_player.play("pulse")

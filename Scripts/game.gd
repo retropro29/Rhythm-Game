@@ -21,6 +21,10 @@ var spawn_1_beat = 0
 var spawn_2_beat = 0
 var spawn_3_beat = 1
 var spawn_4_beat = 0
+var spawn_5_beat = 0
+var spawn_6_beat = 0
+var spawn_7_beat = 0
+var spawn_8_beat = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -43,39 +47,70 @@ func _on_Conductor_measure(position):
 		_spawn_notes(spawn_3_beat)
 	elif position == 4:
 		_spawn_notes(spawn_4_beat)
-
+	elif position == 5:
+		_spawn_notes(spawn_5_beat)
+	elif position == 6:
+		_spawn_notes(spawn_6_beat)
+	elif position == 7:
+		_spawn_notes(spawn_7_beat)
+	elif position == 8:
+		_spawn_notes(spawn_8_beat)
 func _on_Conductor_beat(position):
 	song_position_in_beats = position
 	if song_position_in_beats > 36:
 		spawn_1_beat = 0
-		spawn_2_beat = 2
+		spawn_2_beat = 0
 		spawn_3_beat = 0
 		spawn_4_beat = 2
+		spawn_5_beat = 0
+		spawn_6_beat = 0
+		spawn_7_beat = 0
+		spawn_8_beat = 2
 	if song_position_in_beats > 70:
 		spawn_1_beat = 1
-		spawn_2_beat = 1
-		spawn_3_beat = 1
-		spawn_4_beat = 1
-	if song_position_in_beats > 102:
-		spawn_1_beat = 0
 		spawn_2_beat = 0
 		spawn_3_beat = 1
 		spawn_4_beat = 1
-	if song_position_in_beats > 104:
-		spawn_1_beat = 1
-		spawn_2_beat = 2
-		spawn_3_beat = 1
-		spawn_4_beat = 2
-	if song_position_in_beats > 134:
+		spawn_5_beat = 1
+		spawn_6_beat = 0
+		spawn_7_beat = 1
+		spawn_8_beat = 0
+	if song_position_in_beats > 102:
 		spawn_1_beat = 1
 		spawn_2_beat = 1
 		spawn_3_beat = 1
 		spawn_4_beat = 1
+		spawn_5_beat = 0
+		spawn_6_beat = 0
+		spawn_7_beat = 1
+		spawn_8_beat = 2
+	if song_position_in_beats > 104:
+		spawn_1_beat = 1
+		spawn_2_beat = 0
+		spawn_3_beat = 2
+		spawn_4_beat = 0
+		spawn_5_beat = 1
+		spawn_6_beat = 1
+		spawn_7_beat = 2
+		spawn_8_beat = 0
+	if song_position_in_beats > 134:
+		spawn_1_beat = 1
+		spawn_2_beat = 0
+		spawn_3_beat = 1
+		spawn_4_beat = 2
+		spawn_5_beat = 1
+		spawn_6_beat = 0
+		spawn_7_beat = 1
+		spawn_8_beat = 2
 	if song_position_in_beats > 170:
 		spawn_1_beat = 0
 		spawn_2_beat = 1
 		spawn_3_beat = 0
-		spawn_4_beat = 1
+		spawn_4_beat = 0
+		spawn_5_beat = 0
+		spawn_6_beat = 1
+		spawn_7_beat = 0
+		spawn_8_beat = 0
 	if song_position_in_beats >= 204:
 		print("song over")
 		Global.set_score(score)

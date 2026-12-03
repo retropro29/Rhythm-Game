@@ -17,7 +17,7 @@ var time_off_beat = 0.0
 
 
 func _ready() -> void:
-	sec_per_beat = 60.0/bpm
+	sec_per_beat = 60.0/bpm/2
 
 func _physics_process(_delta) -> void:
 	if playing:
