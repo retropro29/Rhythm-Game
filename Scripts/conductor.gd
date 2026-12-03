@@ -4,6 +4,7 @@ extends AudioStreamPlayer
 @export var measures: = 4
 
 signal spawn_note(quantity)
+signal game_end()
 
 
 #Tracks beat + song pos
@@ -43,6 +44,7 @@ func _report_beat():
 		if measure > measures:
 			measure = 1
 		_on_Conductor_measure()
+		_on_Conductor_beat()
 		last_reported_beat = song_position_in_beats
 		measure += 1
 
@@ -151,3 +153,5 @@ func _on_Conductor_beat():
 		spawn_6_beat = 1
 		spawn_7_beat = 0
 		spawn_8_beat = 0
+	if song_position_in_beats >= 204:
+		emit_signal("game_end")

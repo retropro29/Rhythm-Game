@@ -22,23 +22,24 @@ func _ready() -> void:
 	randomize()
 	$Conductor.play_from_beat(0,8)
 	$Conductor.spawn_note.connect(_spawn_notes)
+	$Conductor.game_end.connect(_end_screen)
+
 
 func _input(event):
 	if event.is_action("escape"):
 		if get_tree().change_scene("") != OK:
 			print("Error changing scenes")
 
-
-	#if song_position_in_beats >= 204:
-		#print("song over")
-		#Global.set_score(score)
-		#Global.combo = max_combo
-		#Global.great = great
-		#Global.good = good
-		#Global.meh = meh
-		#Global.missed = missed
-		#if get_tree().change_scene_to_file("res://Scenes/end_screen.tscn") != OK:
-			#print("Error changing scenes")
+func _end_screen():
+	print("song over")
+	Global.set_score(score)
+	Global.combo = max_combo
+	Global.great = great
+	Global.good = good
+	Global.meh = meh
+	Global.missed = missed
+	if get_tree().change_scene_to_file("res://Scenes/end_screen.tscn") != OK:
+		print("Error changing scenes")
 
 func _spawn_notes(to_spawn):
 	if to_spawn > 0:
